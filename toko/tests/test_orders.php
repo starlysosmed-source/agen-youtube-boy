@@ -2,7 +2,7 @@
 function test_schema_loads(): void
 {
     eq(11, count(db()->query('SHOW TABLES')->fetchAll()), 'jumlah tabel');
-    eq('AktifKuy', setting('store_name'));
+    eq('PremiumKuy', setting('store_name'));
     set_setting('store_name', 'Toko Lain');
     eq('Toko Lain', setting('store_name'));
 }
@@ -32,7 +32,7 @@ function test_order_auto_flow(): void
 {
     $vid = make_variant(3);
     $o = create_order($vid, 2, '081234567890', 'a@b.co', null);
-    eq(1, preg_match('/^AK-\d{8}-[A-Z2-9]{6}$/', $o['number']), 'format nomor');
+    eq(1, preg_match('/^PK-\d{8}-[A-Z2-9]{6}$/', $o['number']), 'format nomor');
     eq(1, preg_match('/^\d{6}$/', $o['pin']), 'format PIN');
     $row = find_order($o['number']);
     eq(100000, (int) $row['total']);

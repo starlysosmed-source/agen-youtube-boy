@@ -1,6 +1,6 @@
 <?php
 const SETTING_DEFAULTS = [
-    'store_name' => 'AktifKuy',
+    'store_name' => 'PremiumKuy',
     'tagline' => 'Bayar, langsung aktif.',
     'meta_description' => 'Toko aplikasi dan akun premium dengan proses otomatis 24 jam. Bayar pakai QRIS, pesanan langsung terkirim.',
     'accent' => '#8ecdf7',
@@ -9,7 +9,7 @@ const SETTING_DEFAULTS = [
     'email_admin' => '',
     'instagram' => '',
     'tiktok' => '',
-    'invoice_prefix' => 'AK',
+    'invoice_prefix' => 'PK',
     'order_expiry_minutes' => '30',
     'refund_fee_under' => '10',
     'refund_fee_over' => '20',

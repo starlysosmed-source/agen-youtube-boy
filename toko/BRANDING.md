@@ -6,13 +6,17 @@ Nama toko masih **sementara**. Semua yang ada di sini bisa diganti dari panel ad
 
 | Unsur | Nilai | Tempat mengganti |
 |---|---|---|
-| Nama | AktifKuy | Pengaturan > Nama toko |
+| Nama | PremiumKuy | Pengaturan > Nama toko |
 | Slogan | Bayar, langsung aktif. | Pengaturan > Slogan |
-| Awalan invoice | AK | Pengaturan > Awalan nomor invoice |
+| Awalan invoice | PK | Pengaturan > Awalan nomor invoice |
 | Warna utama | `#8ecdf7` (biru muda) | Pengaturan > Warna utama |
 | Logo | `public/assets/logo.svg` | Pengaturan > Logo (unggah JPG/PNG/WebP) |
 
-Sebelum memakai nama mana pun: cek domain, username Instagram dan TikTok, dan merek terdaftar di pdki-indonesia.dgip.go.id. Yang sudah dicek untuk AktifKuy hanyalah domain `.com` (belum terdaftar pada 13 Des 2026).
+Catatan tentang nama PremiumKuy (dicek 13 Des 2026):
+
+- Domain `premiumkuy.com` belum terdaftar.
+- Username `premiumkuy` di Instagram dan TikTok sudah dipakai orang lain, dan ada toko lain yang memakai nama mirip (`premiumkuy-store.my.id`). Pakai username yang jelas berbeda, misalnya `premiumkuy.id` atau `premiumkuy.co`, dan jangan meniru logo atau tampilan mereka.
+- Merek terdaftar belum dicek. Cek di pdki-indonesia.dgip.go.id sebelum mencetak materi atau beriklan.
 
 ## Logo
 

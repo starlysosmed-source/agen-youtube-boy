@@ -49,7 +49,7 @@ Lalu hapus produk contoh dan isi produk, paket, dan stok kamu sendiri di **Admin
 Mode **QRIS + kode unik**: pembeli melihat gambar QRIS toko dan nominal yang ditambah kode unik 1-499, sehingga tiap pesanan punya nominal berbeda. Pelunasan dicatat dengan salah satu cara:
 
 - **Manual**: admin melihat mutasi, lalu menekan "Tandai lunas" di halaman pesanan.
-- **Otomatis**: layanan pemantau mutasi atau payment gateway mengirim `POST /webhook/bayar` berisi JSON `{"number": "AK-...", "amount": 25123, "ref": "..."}` dengan header `X-Signature` = HMAC-SHA256 (heksadesimal) dari badan permintaan memakai kunci rahasia di Pengaturan. Nominal harus sama persis dengan total pesanan.
+- **Otomatis**: layanan pemantau mutasi atau payment gateway mengirim `POST /webhook/bayar` berisi JSON `{"number": "PK-...", "amount": 25123, "ref": "..."}` dengan header `X-Signature` = HMAC-SHA256 (heksadesimal) dari badan permintaan memakai kunci rahasia di Pengaturan. Nominal harus sama persis dengan total pesanan.
 
 Tiap gateway punya format sendiri, jadi biasanya perlu penyesuaian kecil di `src/payments.php` (`payment_begin` dan `payment_verify_webhook`). Gateway WhatsApp juga begitu: sesuaikan nama kolom di `src/notify.php`.
 

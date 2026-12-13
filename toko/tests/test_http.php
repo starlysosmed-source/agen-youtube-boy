@@ -46,7 +46,7 @@ function test_http_buyer_and_admin_flow(): void
         eq(400, http('POST', "/beli/$vid", $form + ['_csrf' => 'salah'])[0], 'tanpa token CSRF ditolak');
         [$code, , $loc] = http('POST', "/beli/$vid", $form + ['_csrf' => csrf_of($html)]);
         eq(302, $code);
-        eq(1, preg_match('#^/invoice/(AK-\d{8}-[A-Z2-9]{6})$#', (string) $loc, $m), 'dialihkan ke invoice');
+        eq(1, preg_match('#^/invoice/(PK-\d{8}-[A-Z2-9]{6})$#', (string) $loc, $m), 'dialihkan ke invoice');
         $number = $m[1];
         [, $inv] = http('GET', $loc);
         eq(true, str_contains($inv, 'Menunggu pembayaran'));
