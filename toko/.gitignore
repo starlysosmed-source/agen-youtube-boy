@@ -2,4 +2,5 @@
 /storage/*
 !/storage/.gitkeep
 /public/uploads/*
+!/public/uploads/.htaccess
 !/public/uploads/.gitkeep

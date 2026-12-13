@@ -1,0 +1,3 @@
+# Bila folder toko terlanjur berada di dalam public_html, tutup semuanya kecuali public/.
+RewriteEngine On
+RewriteRule ^(?!public/) - [F]
