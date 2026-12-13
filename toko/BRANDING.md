@@ -9,35 +9,42 @@ Nama toko masih **sementara**. Semua yang ada di sini bisa diganti dari panel ad
 | Nama | AktifKuy | Pengaturan > Nama toko |
 | Slogan | Bayar, langsung aktif. | Pengaturan > Slogan |
 | Awalan invoice | AK | Pengaturan > Awalan nomor invoice |
-| Warna aksen | `#6d28d9` (ungu) | Pengaturan > Warna aksen |
+| Warna utama | `#8ecdf7` (biru muda) | Pengaturan > Warna utama |
 | Logo | `public/assets/logo.svg` | Pengaturan > Logo (unggah JPG/PNG/WebP) |
 
 Sebelum memakai nama mana pun: cek domain, username Instagram dan TikTok, dan merek terdaftar di pdki-indonesia.dgip.go.id. Yang sudah dicek untuk AktifKuy hanyalah domain `.com` (belum terdaftar pada 13 Des 2026).
 
 ## Logo
 
-Tanda saklar "menyala" dengan centang: pesanan aktif begitu dibayar. Dibuat khusus untuk toko ini.
+Saklar dalam posisi "menyala": pesanan aktif begitu dibayar. Dibuat khusus untuk toko ini; bentuknya datar, bergaris tegas, tanpa gradasi.
 
 - Ruang kosong di sekeliling logo minimal seperempat lebarnya.
-- Ukuran terkecil 24 px. Di bawah itu pakai `favicon.svg`.
-- Jangan diregangkan, diberi bayangan, atau diganti warnanya selain warna aksen dan putih.
+- Ukuran terkecil 24 px.
+- Jangan diregangkan, diberi bayangan lembut, atau diberi gradasi.
 
 ## Warna
 
 | Peran | Kode |
 |---|---|
-| Aksen (tombol, tautan, harga) | `#6d28d9` |
-| Teks utama | `#17132b` |
-| Teks sekunder | `#5f5a75` |
-| Latar halaman | `#faf9fd` |
-| Garis | `#e6e3f0` |
-| Berhasil / gagal / peringatan | `#0f7a4d` / `#b42318` / `#8a5a00` |
+| Biru muda (bidang warna: hero, tombol, gambar produk) | `#8ecdf7` |
+| Biru tua (semua teks, garis, footer) | `#0b2239` |
+| Teks sekunder | `#4d6074` |
+| Latar halaman | `#f6fafd` |
+| Berhasil / gagal / peringatan | `#0b6b45` / `#b42318` / `#7a4f00` |
 
-Teks putih di atas aksen dan teks utama di atas latar sama-sama memenuhi kontras 4,5:1. Bila mengganti aksen, pilih warna yang cukup gelap supaya teks putih di tombol tetap terbaca.
+Biru muda selalu dipakai sebagai bidang, tidak pernah sebagai warna teks: teks biru muda di atas putih tidak terbaca. Teks di atasnya selalu biru tua (kontras di atas 9:1). Bila mengganti warna utama, pilih warna muda juga.
+
+## Gaya tampilan
+
+Datar dan tegas: garis biru tua 1,5 px, sudut kecil, bayangan keras yang bergeser (bukan bayangan lembut), tanpa gradasi. Angka, harga, dan nomor invoice memakai huruf monospace supaya terasa seperti struk.
 
 ## Huruf
 
-Plus Jakarta Sans (Google Fonts, lisensi terbuka). Judul tebal 700-800, teks isi 400, tombol 700.
+- Judul: Bricolage Grotesque 700-800.
+- Teks isi dan tombol: Instrument Sans 400-700.
+- Harga, label, nomor invoice: huruf monospace bawaan perangkat.
+
+Keduanya dari Google Fonts dengan lisensi terbuka.
 
 ## Gaya bahasa
 

@@ -13,7 +13,7 @@ $menu = ['admin' => 'Dasbor', 'admin/pesanan' => 'Pesanan', 'admin/produk' => 'P
 <meta name="robots" content="noindex,nofollow">
 <title><?= e(($title ?? 'Admin') . ' | Admin ' . $store) ?></title>
 <link rel="icon" href="<?= e(url('/assets/favicon.svg')) ?>" type="image/svg+xml">
-<link rel="stylesheet" href="<?= e(url('/assets/style.css')) ?>?v=1">
+<link rel="stylesheet" href="<?= e(url('/assets/style.css')) ?>?v=2">
 </head>
 <body>
 <?php if (!empty($bare)): ?>

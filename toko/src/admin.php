@@ -13,7 +13,7 @@ const ADMIN_CRUDS = [
 const ADMIN_SETTINGS = [
     'Toko' => [
         'store_name' => ['Nama toko', 'text'], 'tagline' => ['Slogan', 'text'], 'meta_description' => ['Deskripsi untuk mesin pencari', 'text'],
-        'accent' => ['Warna aksen', 'color'], 'invoice_prefix' => ['Awalan nomor invoice', 'text'],
+        'accent' => ['Warna utama (pilih warna muda; teks di atasnya gelap)', 'color'], 'invoice_prefix' => ['Awalan nomor invoice', 'text'],
     ],
     'Kontak' => [
         'wa_admin' => ['WhatsApp admin (62...)', 'text'], 'email_admin' => ['Email admin', 'text'],
@@ -333,7 +333,7 @@ function admin_settings(bool $post): void
             redirect('/admin/pengaturan');
         }
         if (!preg_match('/^#[0-9a-fA-F]{6}$/', (string) ($_POST['accent'] ?? ''))) {
-            throw new DomainException('Warna aksen harus berupa kode seperti #6d28d9.');
+            throw new DomainException('Warna aksen harus berupa kode seperti #8ecdf7.');
         }
         $qr = trim((string) ($_POST['payment_qr_static'] ?? ''));
         if ($qr !== '' && !preg_match('#^https://#', $qr)) {

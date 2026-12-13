@@ -1,17 +1,28 @@
 <section class="hero">
   <div class="wrap hero-in">
     <div>
-      <p class="eyebrow">Buka 24 jam, proses otomatis</p>
+      <p class="eyebrow">Buka 24 jam / proses otomatis</p>
       <h1><?= e(setting('tagline')) ?></h1>
-      <p class="lead">Pilih paket, bayar pakai QRIS, dan pesanan kamu dikirim otomatis dalam hitungan detik. Tanpa daftar akun, tanpa tunggu balasan admin.</p>
+      <p class="lead">Pilih paket, bayar pakai QRIS, dan pesanan kamu dikirim otomatis. Tanpa daftar akun, tanpa tunggu balasan admin.</p>
       <p class="actions"><a class="btn" href="<?= e(url('/produk')) ?>">Lihat semua produk</a><a class="btn ghost" href="<?= e(url('/cara-order')) ?>">Cara order</a></p>
     </div>
-    <ul class="points">
-      <li><b>Otomatis</b><span>Pesanan dikirim begitu pembayaran masuk.</span></li>
-      <li><b>Bergaransi</b><span>Masa garansi tertulis jelas di tiap paket.</span></li>
-      <li><b>Tanpa akun</b><span>Cukup nomor WhatsApp, lalu simpan PIN invoice.</span></li>
-    </ul>
+    <div class="stub" aria-hidden="true">
+      <div class="stub-top"><p><b><?= e(setting('invoice_prefix')) ?>-CONTOH</b></p><p>LUNAS</p></div>
+      <div class="stub-rows">
+        <p><span>Pilih paket</span><b>&#10003;</b></p>
+        <p><span>Bayar QRIS</span><b>&#10003;</b></p>
+        <p><span>Pesanan terkirim</span><b>&#10003;</b></p>
+      </div>
+      <p class="stub-foot">Buka invoice pakai PIN &rarr;</p>
+    </div>
   </div>
+</section>
+<section class="strip">
+  <ul class="wrap">
+    <li><b>Otomatis</b><span>Pesanan dikirim begitu pembayaran masuk.</span></li>
+    <li><b>Bergaransi</b><span>Masa garansi tertulis di tiap paket.</span></li>
+    <li><b>Tanpa akun</b><span>Cukup nomor WhatsApp dan PIN invoice.</span></li>
+  </ul>
 </section>
 
 <?php if ($categories): ?>

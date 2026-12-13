@@ -1,6 +1,6 @@
 <?php
 $store = setting('store_name');
-$accent = preg_match('/^#[0-9a-fA-F]{6}$/', (string) setting('accent')) ? setting('accent') : '#6d28d9';
+$accent = preg_match('/^#[0-9a-fA-F]{6}$/', (string) setting('accent')) ? setting('accent') : '#8ecdf7';
 $logo = setting('logo') ? url('/uploads/' . setting('logo')) : url('/assets/logo.svg');
 $pageTitle = isset($title) && $title ? $title . ' | ' . $store : $store . ' - ' . setting('tagline');
 $flash = flash();
@@ -20,8 +20,8 @@ $nav = ['/produk' => 'Produk', '/cara-order' => 'Cara Order', '/cek-invoice' => 
 <link rel="icon" href="<?= e(url('/assets/favicon.svg')) ?>" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="<?= e(url('/assets/style.css')) ?>?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="<?= e(url('/assets/style.css')) ?>?v=2">
 <style>:root{--accent:<?= e($accent) ?>}</style>
 </head>
 <body>
