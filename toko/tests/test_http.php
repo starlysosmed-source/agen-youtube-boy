@@ -29,6 +29,7 @@ function test_http_buyer_and_admin_flow(): void
 {
     array_map('unlink', glob(sys_get_temp_dir() . '/toko-test-*.cookie'));
     $vid = make_variant(2);
+    set_setting('meta_pixel_id', '123456789');
     $server = proc_open(['php', '-S', '127.0.0.1:8765', '-t', __DIR__ . '/../public', __DIR__ . '/../public/index.php'],
         [1 => ['file', '/dev/null', 'w'], 2 => ['file', __DIR__ . '/../storage/test-server.log', 'w']], $pipes);
     try {
@@ -42,6 +43,7 @@ function test_http_buyer_and_admin_flow(): void
         // Checkout
         [$code, $html] = http('GET', "/beli/$vid");
         eq(200, $code);
+        eq(true, str_contains($html, "fbq('init', \"123456789\")") && str_contains($html, '"InitiateCheckout"'), 'pixel di checkout');
         $form = ['qty' => 1, 'whatsapp' => '081234567890', 'email' => ''];
         eq(400, http('POST', "/beli/$vid", $form + ['_csrf' => 'salah'])[0], 'tanpa token CSRF ditolak');
         [$code, , $loc] = http('POST', "/beli/$vid", $form + ['_csrf' => csrf_of($html)]);
@@ -65,6 +67,9 @@ function test_http_buyer_and_admin_flow(): void
         // Bayar (mode simulasi) lalu data muncul
         eq(302, http('POST', "$loc/simulasi", ['_csrf' => csrf_of($inv)])[0]);
         [, $done] = http('GET', $loc);
+        eq(1, preg_match('/"Purchase", \{.*"value":50000,"currency":"IDR"\}, \{"eventID":"' . $number . '"\}/', $done), 'Pembelian terkirim dengan nilai pesanan');
+        eq(false, str_contains(http('GET', $loc)[1], '"Purchase"'), 'Pembelian tidak dikirim dua kali');
+        eq(false, str_contains($inv, '"Purchase"'), 'belum bayar, belum ada Pembelian');
         eq(true, str_contains($done, 'akun1@uji|rahasia1'), 'isi akun tampil setelah bayar');
 
         // Peramban lain membuka dengan PIN
@@ -72,7 +77,9 @@ function test_http_buyer_and_admin_flow(): void
         eq(true, str_contains(http('POST', $loc, ['pin' => $wrong, '_csrf' => csrf_of($other)], 'b')[1], 'Nomor invoice atau PIN salah'));
         [, $again] = http('GET', $loc, [], 'b');
         eq(302, http('POST', $loc, ['pin' => $pin, '_csrf' => csrf_of($again)], 'b')[0]);
-        eq(true, str_contains(http('GET', $loc, [], 'b')[1], 'akun1@uji|rahasia1'));
+        $viaPin = http('GET', $loc, [], 'b')[1];
+        eq(true, str_contains($viaPin, 'akun1@uji|rahasia1'));
+        eq(false, str_contains($viaPin, '"Purchase"'), 'membuka lewat PIN di perangkat lain tidak dihitung pembelian baru');
 
         // Webhook
         set_setting('payment_secret', 'kunci');

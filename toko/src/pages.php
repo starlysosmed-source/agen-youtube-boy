@@ -86,7 +86,8 @@ function page_product(string $slug): void
         $v['stock'] = variant_stock($v);
     }
     view('produk_detail', ['title' => $p['name'], 'description' => mb_substr(trim(preg_replace('/\s+/', ' ', $p['description'])), 0, 155),
-        'p' => $p, 'variants' => $variants, 'reviews' => approved_reviews((int) $p['id'], 10)]);
+        'p' => $p, 'variants' => $variants, 'reviews' => approved_reviews((int) $p['id'], 10),
+        'pixel' => ['ViewContent', ['content_ids' => [(string) $p['id']], 'content_type' => 'product', 'content_name' => $p['name']]]]);
 }
 
 function page_checkout(string $variantId): void
@@ -111,7 +112,8 @@ function page_checkout(string $variantId): void
             $error = $e->getMessage();
         }
     }
-    view('beli', ['title' => 'Beli ' . $v['product_name'], 'v' => $v, 'stock' => variant_stock($v), 'error' => $error, 'noindex' => true]);
+    view('beli', ['title' => 'Beli ' . $v['product_name'], 'v' => $v, 'stock' => variant_stock($v), 'error' => $error, 'noindex' => true,
+        'pixel' => ['InitiateCheckout', ['content_ids' => [(string) $v['product_id']], 'content_type' => 'product', 'value' => (int) $v['price'], 'currency' => 'IDR']]]);
 }
 
 function invoice_unlocked(string $number): bool
@@ -143,8 +145,15 @@ function page_invoice(string $number): void
         view('invoice_pin', ['title' => 'Buka Invoice', 'number' => strtoupper($number), 'error' => $error, 'noindex' => true]);
         return;
     }
+    // Kejadian Pembelian dikirim sekali, hanya dari peramban pemesan, setelah pesanan lunas.
+    $pixel = null;
+    if (isset($_SESSION['pin'][$o['number']]) && in_array($o['status'], ['paid', 'delivered'], true) && empty($_SESSION['px'][$o['number']])) {
+        $_SESSION['px'][$o['number']] = true;
+        $pixel = ['Purchase', ['content_ids' => [(string) $o['product_id']], 'content_type' => 'product', 'num_items' => (int) $o['qty'],
+            'value' => (int) $o['total'], 'currency' => 'IDR'], $o['number']];
+    }
     view('invoice', [
-        'title' => 'Invoice ' . $o['number'], 'noindex' => true, 'o' => $o,
+        'title' => 'Invoice ' . $o['number'], 'noindex' => true, 'o' => $o, 'pixel' => $pixel,
         'items' => $o['status'] === 'delivered' ? order_items((int) $o['id']) : [],
         'pin' => $_SESSION['pin'][$o['number']] ?? null,
         'refund' => $o['status'] === 'delivered' ? order_refund_estimate($o) : null,

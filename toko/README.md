@@ -53,6 +53,12 @@ Mode **QRIS + kode unik**: pembeli melihat gambar QRIS toko dan nominal yang dit
 
 Tiap gateway punya format sendiri, jadi biasanya perlu penyesuaian kecil di `src/payments.php` (`payment_begin` dan `payment_verify_webhook`). Gateway WhatsApp juga begitu: sesuaikan nama kolom di `src/notify.php`.
 
+## Iklan Meta
+
+Isi **Pengaturan > Iklan > ID Meta Pixel** dengan ID dari Meta Events Manager. Toko lalu mengirim empat kejadian: `PageView` (semua halaman), `ViewContent` (halaman produk), `InitiateCheckout` (halaman checkout), dan `Purchase` (sekali per pesanan, setelah lunas, dengan nilai pesanan dalam IDR). Kosongkan untuk mematikan.
+
+Pelacakan ini berjalan di peramban pembeli, jadi pemblokir iklan bisa menghilangkannya. Conversions API (pengiriman dari server) belum ada. Karena pixel mengirim data kunjungan ke Meta, sebutkan itu di Kebijakan Privasi toko.
+
 ## Yang harus disediakan pemilik
 
 - Hosting + domain

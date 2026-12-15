@@ -32,6 +32,7 @@ const ADMIN_SETTINGS = [
         'notify_driver' => ['Mode notifikasi', ['log' => 'Catat ke berkas saja (uji coba)', 'live' => 'Kirim email dan WhatsApp']],
         'wa_gateway_url' => ['Alamat API gateway WhatsApp', 'text'], 'wa_gateway_token' => ['Token gateway WhatsApp', 'text'],
     ],
+    'Iklan' => ['meta_pixel_id' => ['ID Meta Pixel (angka saja, kosongkan bila tidak beriklan)', 'text']],
     'Halaman' => ['page_terms' => ['Syarat & Ketentuan', 'textarea'], 'page_privacy' => ['Kebijakan Privasi', 'textarea']],
 ];
 
@@ -334,6 +335,9 @@ function admin_settings(bool $post): void
         }
         if (!preg_match('/^#[0-9a-fA-F]{6}$/', (string) ($_POST['accent'] ?? ''))) {
             throw new DomainException('Warna aksen harus berupa kode seperti #8ecdf7.');
+        }
+        if (!preg_match('/^\d{0,20}$/', trim((string) ($_POST['meta_pixel_id'] ?? '')))) {
+            throw new DomainException('ID Meta Pixel hanya berisi angka.');
         }
         $qr = trim((string) ($_POST['payment_qr_static'] ?? ''));
         if ($qr !== '' && !preg_match('#^https://#', $qr)) {

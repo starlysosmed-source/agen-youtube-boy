@@ -20,6 +20,7 @@ const SETTING_DEFAULTS = [
     'notify_driver' => 'log',
     'wa_gateway_url' => '',
     'wa_gateway_token' => '',
+    'meta_pixel_id' => '',
     'page_terms' => '',
     'page_privacy' => '',
 ];

@@ -23,6 +23,15 @@ $nav = ['/produk' => 'Produk', '/cara-order' => 'Cara Order', '/cek-invoice' => 
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= e(url('/assets/style.css')) ?>?v=2">
 <style>:root{--accent:<?= e($accent) ?>}</style>
+<?php $pixelId = (string) setting('meta_pixel_id'); if ($pixelId !== '' && ctype_digit($pixelId)): ?>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', <?= json_encode($pixelId) ?>);
+fbq('track', 'PageView');
+<?php if (!empty($pixel)): ?>fbq('track', <?= json_encode($pixel[0]) ?>, <?= json_encode($pixel[1], JSON_HEX_TAG | JSON_HEX_AMP) ?><?= isset($pixel[2]) ? ', ' . json_encode(['eventID' => $pixel[2]]) : '' ?>);
+<?php endif; ?>
+</script>
+<?php endif; ?>
 </head>
 <body>
 <a class="skip" href="#isi">Langsung ke isi</a>
