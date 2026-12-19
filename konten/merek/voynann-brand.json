@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "brand": "PremiumKuy",
+  "handle": "@premiumkuy.id",
+  "cta": "Order lewat tautan di bio",
+  "colors": {
+    "primary": "#0b2239",
+    "accent": "#8ecdf7",
+    "background": "#f6fafd"
+  },
+  "font": "Plus Jakarta Sans",
+  "logo": "logo.png"
+}
